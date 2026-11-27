@@ -1,0 +1,49 @@
+[DOCUMENT]
+Title: TNAU Agritech Guide: Tomato Blight, Wilt, and Leaf Curl Management
+Organization: Tamil Nadu Agricultural University (TNAU)
+Crop: Tomato
+Reference URL: https://agritech.tnau.ac.in/crop_protection/tomato_diseases.html
+
+SECTION 1: Early Blight (Alternaria solani)
+Symptoms:
+- Concentric dark rings forming a 'target board' or bullseye appearance on older lower leaves.
+- Surrounding tissue turns chlorotic (yellowing); lesions coalesce, causing severe defoliation.
+- Dark, sunken, leathery cankers on stems and collar region of seedlings.
+- Dark, sunken circular lesions on the stem-end of ripening fruit with concentric rings.
+Favorable Conditions:
+- Warm weather (24-30°C) with alternating dry and wet periods, heavy dew, overhead irrigation.
+Immediate Cultural Actions:
+- Prune off severely infected bottom leaves to prevent vertical spore splash from soil.
+- Avoid overhead sprinkler irrigation; switch to drip irrigation or furrow watering without splashing.
+- Stake the tomato plants to elevate foliage above soil level.
+Organic / Biological Approaches:
+- Foliar spray of Trichoderma viride or Bacillus subtilis @ 5 g/L or 2.5 kg/ha.
+- Regular spray of Cow urine (10% diluted) + Neem oil (3 ml/L) for mild initial infections.
+- Mulching with straw or black plastic film to prevent soil-borne inoculum splash.
+Scientific / Recommended Chemical Options:
+- Mancozeb 75% WP @ 2.0 g/L or Chlorothalonil 75% WP @ 2.0 g/L as preventive contact fungicide.
+- For curative systemic control: Difenoconazole 25% EC @ 1.0 ml/L or Azoxystrobin 23% SC @ 1.0 ml/L.
+- Wait period before harvest (PHI): 5-7 days. Always adhere to container label directions.
+
+SECTION 2: Late Blight (Phytophthora infestans)
+Symptoms:
+- Water-soaked pale green to dark brown irregular lesions expanding rapidly during cool humid weather.
+- White downy or cottony fungal growth on the underside of affected leaves early in the morning.
+- Water-soaked, firm, greasy brown to purple patches on green or ripe fruits.
+Favorable Conditions:
+- Cool temperatures (15-20°C), relative humidity >90%, persistent fog or light rain showers.
+Management:
+- Destroy all culled fruit and infected vine debris away from the field.
+- Preventive spray of Copper Hydroxide 53.8% DF @ 2.0 g/L.
+- Systemic curative treatment: Metalaxyl 8% + Mancozeb 64% WP @ 2.5 g/L or Cymoxanil 8% + Mancozeb 64% WP @ 2.0 g/L.
+
+SECTION 3: Tomato Leaf Curl Virus (ToLCV)
+Symptoms:
+- Stunting of plants, severe upward curling and crinkling of leaves, reduced leaf size (little leaf).
+- Veinal clearing, thickening of veins, and complete flower drop resulting in zero fruit set.
+Vector:
+- Transmitted persistently by Silverleaf Whitefly (Bemisia tabaci).
+Management:
+- Install yellow sticky traps (15-20 traps/acre) at canopy height to monitor and trap whitefly adults.
+- Barrier cropping: Plant 2-3 border rows of maize, sorghum, or pearl millet 20 days prior to transplanting.
+- Vector management: Spray Neem Seed Kernel Extract (NSKE 5%) or Imidacloprid 17.8% SL @ 0.3 ml/L or Diafenthiuron 50% WP @ 1.0 g/L.

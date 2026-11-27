@@ -1,0 +1,54 @@
+[DOCUMENT]
+Title: ICAR & ANGRAU Package of Practices for Rice Disease Management
+Organization: Indian Council of Agricultural Research (ICAR) & Acharya N.G. Ranga Agricultural University (ANGRAU)
+Crop: Rice / Paddy
+Reference URL: https://icar.org.in/crop-science/rice-diseases
+
+SECTION 1: Rice Blast (Pyricularia oryzae / Magnaporthe oryzae)
+Symptoms:
+- Spindle-shaped or eye-shaped lesions with grayish or ash-white centers and brownish margins on leaf blades.
+- Lesions enlarge and coalesce, causing entire leaves to wither and dry (leaf blast).
+- Dark brown to black lesions at node points causing culm collapse (nodal blast).
+- Blackening of panicle base (neck blast), causing sterile or chaffy grains and lodging.
+Favorable Conditions:
+- High relative humidity (>90%), leaf wetness, prolonged cloudiness, cool night temperatures (18-24°C), and excessive nitrogenous fertilizer application.
+Immediate Cultural Actions:
+- Avoid excessive urea/nitrogen top-dressing during active tillering and panicle emergence.
+- Maintain a thin layer of standing water; avoid drought stress as dry soil triggers high susceptibility.
+- Destroy and burn severely infected plant residues from the field bunds.
+Organic / Biological Management:
+- Foliar spray of Pseudomonas fluorescens (talc-based formulation) at 10 g per liter of water (or 2.5 kg/ha) at 15-day intervals starting from early disease onset.
+- Seed treatment with Trichoderma harzianum @ 10 g/kg seed before sowing.
+- Spraying 5% Neem Seed Kernel Extract (NSKE) or Neem oil (3 ml/L with soap solution).
+Scientific / Recommended Chemical Management:
+- As per Central Insecticide Board & Registration Committee (CIBRC) and university guidelines:
+- Tricyclazole 75% WP @ 0.6 g/L (300 g/ha) at earliest appearance of leaf spots or boot leaf stage.
+- Or Isoprothiolane 40% EC @ 1.5 ml/L of water.
+- Or Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 ml/L for combined blast and sheath rot control.
+- Application precaution: Use hollow cone nozzles for uniform canopy coverage. Do not spray during rain; observe a 30-day pre-harvest interval (PHI).
+
+SECTION 2: Bacterial Leaf Blight (BLB) (Xanthomonas oryzae pv. oryzae)
+Symptoms:
+- Water-soaked to yellowish translucent stripes appearing along the margins of leaf blades.
+- Stripes develop wavy margins and turn straw-colored or whitish, proceeding from tip downwards.
+- Droplets of bacterial ooze (milky or amber beads) may appear on young lesions early morning.
+- 'Kresek' or seedling wilt phase in young crops 1-3 weeks after transplanting.
+Favorable Conditions:
+- High temperatures (25-34°C), heavy rainfall, high humidity (>70%), severe storms or strong winds damaging leaves, and deep standing water.
+Cultural Management:
+- Drain the field and suspend irrigation for 3-4 days if feasible.
+- Delay or split nitrogen fertilizer; apply potash (MOP) @ 15-20 kg/ha to improve disease resistance.
+- Avoid clipping seedling tips before transplanting.
+Scientific Treatment:
+- Spray Copper Oxychloride 50% WP @ 2.5 g/L mixed with Streptomycin sulphate + Tetracycline hydrochloride (Streptocycline) @ 0.1 g/L (6 g per 60 L water per acre).
+- Note: Spray during clear weather. Always adhere to local state agricultural department directives.
+
+SECTION 3: Sheath Blight (Rhizoctonia solani)
+Symptoms:
+- Oval or oblong greenish-gray water-soaked spots on the leaf sheath just above the water level.
+- Lesions enlarge, showing grayish-white centers with irregular dark brown margins like snake-skin patterns.
+- Fungus advances up the sheath to leaf blades, causing lodging and panicle blighting.
+Management:
+- Maintain optimal plant spacing (20 x 15 cm) to facilitate canopy aeration.
+- Biological control: Soil application of Trichoderma viride enriched farmyard manure.
+- Recommended chemical: Validamycin 3% L @ 2.0 ml/L or Hexaconazole 5% SC @ 2.0 ml/L directed strictly at the lower sheath level.

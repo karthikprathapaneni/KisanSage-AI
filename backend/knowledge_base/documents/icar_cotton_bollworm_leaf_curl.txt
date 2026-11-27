@@ -1,0 +1,28 @@
+[DOCUMENT]
+Title: ICAR-CICR Cotton Integrated Pest Management and Disease Guide
+Organization: ICAR - Central Institute for Cotton Research (CICR)
+Crop: Cotton
+Reference URL: https://cicr.icar.gov.in/cotton-protection-bulletin
+
+SECTION 1: Cotton Leaf Curl Virus (CLCuV)
+Symptoms:
+- Upward or downward curling of leaf margins, thickened leaf veins with prominent netting.
+- Enations (small leafy enations/outgrowths) on the underside of main veins.
+- Severe stunting of plants, reduced boll formation, and malformed bolls.
+Vector:
+- Whitefly (Bemisia tabaci).
+Management:
+- Cultivate CLCuV-resistant or tolerant hybrids recommended for your specific agro-climatic zone.
+- Border cropping: Plant two rows of bajra/maize to intercept whitefly migration.
+- Yellow sticky traps @ 10-15 per acre.
+- Chemical vector suppression: Spray Pyriproxyfen 10% EC @ 1.0 ml/L or Flonicamid 50% WG @ 0.3 g/L.
+
+SECTION 2: Bacterial Blight / Black Arm (Xanthomonas citri pv. malvacearum)
+Symptoms:
+- Angular leaf spots bounded by veinlets, dark brown to black in appearance.
+- Black lesions spreading down petiole and branches, leading to the characteristic 'Black Arm' symptom.
+- Water-soaked circular sunken spots on developing bolls causing boll rot and fiber staining.
+Management:
+- Delinting of cotton seeds with concentrated sulfuric acid @ 100 ml/kg seed.
+- Spray Copper Oxychloride 50% WP @ 2.5 g/L + Streptocycline @ 100 ppm (1 g per 10 L water).
+- Avoid excessive nitrogen fertilization; balance with potassium and phosphorus.

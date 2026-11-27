@@ -1,0 +1,27 @@
+[DOCUMENT]
+Title: ICAR-IIMR & TNAU Technical Advisory on Groundnut and Maize Protection
+Organization: ICAR - Indian Institute of Maize Research & TNAU
+Crop: Maize & Groundnut
+Reference URL: https://iimr.icar.gov.in/diseases-advisory
+
+SECTION 1: Maize Fall Armyworm (Spodoptera frugiperda)
+Symptoms:
+- Window pane feeding damage on whorl leaves with characteristic jagged ragged leaf holes.
+- Large accumulation of moist sawdust-like fecal frass inside the central leaf whorl.
+- Larval feeding inside whorls can sever the growing point, causing 'dead heart'.
+Management:
+- Handpicking of egg masses and early instar larvae in small farm holdings.
+- Pheromone traps @ 5 per acre to monitor adult moth populations.
+- Bio-control: Release of egg parasitoid Trichogramma pretiosum @ 50,000/acre.
+- Organic spray: Bacillus thuringiensis (Bt) kurstaki formulation @ 2 g/L or Beauveria bassiana @ 5 g/L.
+- Scientific spray: Chlorantraniliprole 18.5% SC @ 0.4 ml/L or Emamectin benzoate 5% SG @ 0.4 g/L directed into the whorl.
+
+SECTION 2: Groundnut Tikka Disease / Early and Late Leaf Spot (Cercospora arachidicola & Phaeoisariopsis personata)
+Symptoms:
+- Early leaf spot: Circular reddish-brown to dark spots with a prominent yellow halo.
+- Late leaf spot: Smaller, nearly black spots without prominent yellow halo, primarily on lower leaf surface.
+- Severe cases cause massive premature leaf shedding (defoliation) before pod maturity.
+Management:
+- Crop rotation with non-leguminous crops like cereals (maize, sorghum, pearl millet).
+- Biological spray: Pseudomonas fluorescens @ 5 g/L at 40 and 55 days after sowing.
+- Chemical control: Carbendazim 12% + Mancozeb 63% WP (Saaf) @ 2.0 g/L or Tebuconazole 25.9% EC @ 1.0 ml/L.

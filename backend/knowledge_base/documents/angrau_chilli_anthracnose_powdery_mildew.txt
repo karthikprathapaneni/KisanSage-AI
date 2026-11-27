@@ -1,0 +1,34 @@
+[DOCUMENT]
+Title: ANGRAU Advisory on Chilli Diseases and Integrated Pest Management
+Organization: Acharya N.G. Ranga Agricultural University (ANGRAU), Andhra Pradesh
+Crop: Chilli / Pepper
+Reference URL: https://angrau.ac.in/plant-protection/chilli-diseases
+
+SECTION 1: Anthracnose / Fruit Rot / Die-Back (Colletotrichum capsici)
+Symptoms:
+- Small circular yellowish sunken spots on ripening fruits that turn dark brown or black.
+- Concentric rings of acervuli (black dots) appear on sunken circular fruit lesions.
+- Die-back phase: Twigs dry up from the tip downwards (retrograde necrosis) turning straw brown.
+- Infected flowers and flower buds drop prematurely without setting pods.
+Favorable Conditions:
+- Temperature between 28-30°C and relative humidity above 80%, rainy spells during fruit ripening stage.
+Immediate Actions:
+- Remove dried twigs and diseased fruits during early morning and burn them outside the field perimeter.
+- Avoid overhead sprinkler irrigation during flowering and pod development stages.
+Biological / Natural Approaches:
+- Seed treatment with Trichoderma viride @ 4 g/kg seed before nursery sowing.
+- Foliar spray of Pseudomonas fluorescens @ 5 g/L at 15-day intervals.
+- Panchagavya spray (3%) as an organic immune booster.
+Scientific Chemical Management:
+- Protective contact spray: Mancozeb 75% WP @ 2.5 g/L or Copper Oxychloride 50% WP @ 3.0 g/L.
+- Systemic curative spray: Tebuconazole 25.9% EC @ 1.0 ml/L or Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 ml/L or Kresoxim-methyl 44.3% SC @ 1.0 ml/L.
+- Always apply during morning hours with a good wetting agent (sticker) @ 0.5 ml/L.
+
+SECTION 2: Chilli Powdery Mildew (Leveillula taurica)
+Symptoms:
+- White powdery patches appearing on the lower surface of leaves.
+- Corresponding upper leaf surface shows diffuse chlorotic (yellowish) patches.
+- Severe cases lead to premature curling and heavy shedding of leaves, exposing green fruits to sun-scald.
+Management:
+- Spray Wettable Sulphur 80% WDG @ 3.0 g/L or Myclobutanil 10% WP @ 1.0 g/L.
+- Organic spray of Potassium bicarbonate @ 5 g/L + Neem oil (2 ml/L).
