@@ -1,7 +1,10 @@
 export const getApiBase = (): string => {
   if (typeof window === 'undefined') return '/api';
   const saved = localStorage.getItem('kisansage_api_base');
-  if (saved && saved.trim()) return saved.trim();
+  if (saved && saved.trim()) return saved.trim().replace(/\/$/, '');
+
+  const envApiBase = import.meta.env.VITE_API_BASE_URL;
+  if (envApiBase && envApiBase.trim()) return envApiBase.trim().replace(/\/$/, '');
 
   // If running inside Android Emulator or Capacitor Native App
   if (
@@ -14,6 +17,17 @@ export const getApiBase = (): string => {
   }
 
   return '/api';
+};
+
+export const resolveBackendUrl = (path: string): string => {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  const apiBase = getApiBase();
+  if (/^https?:\/\//i.test(apiBase)) {
+    const origin = apiBase.replace(/\/api(?:\/v1)?\/?$/, '');
+    return `${origin}${path.startsWith('/') ? path : `/${path}`}`;
+  }
+  return path;
 };
 
 export const setApiBase = (url: string) => {

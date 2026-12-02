@@ -1,8 +1,9 @@
 import os
 from pathlib import Path
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.app.core.config import settings
@@ -131,3 +132,21 @@ def health_check():
         "vision_ai_provider": settings.AI_MODEL_NAME,
         "demo_mode_allowed": settings.ALLOW_DEMO_FALLBACK
     }
+
+# Serve built React frontend when available (single-service production deployment)
+FRONTEND_DIST_DIR = settings.BASE_DIR.parent / "frontend" / "dist"
+if FRONTEND_DIST_DIR.exists() and (FRONTEND_DIST_DIR / "index.html").is_file():
+    assets_dir = FRONTEND_DIST_DIR / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend_assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend_spa(full_path: str):
+        if full_path.startswith("api/") or full_path == "api" or full_path.startswith("uploads/") or full_path.startswith("download-reports/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+
+        dist_root = FRONTEND_DIST_DIR.resolve()
+        candidate = (dist_root / full_path).resolve()
+        if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(dist_root / "index.html")

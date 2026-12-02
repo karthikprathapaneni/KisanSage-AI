@@ -21,7 +21,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { api } from '../services/api';
+import { api, resolveBackendUrl } from '../services/api';
 import { Observation } from '../types';
 
 export const CropDoctorPage: React.FC = () => {
@@ -190,7 +190,7 @@ export const CropDoctorPage: React.FC = () => {
     setGeneratingReport(true);
     try {
       const rep = await api.generateReport(result.id);
-      window.open(rep.download_url, '_blank');
+      window.open(resolveBackendUrl(rep.download_url), '_blank');
     } catch (e) {
       console.error(e);
     } finally {

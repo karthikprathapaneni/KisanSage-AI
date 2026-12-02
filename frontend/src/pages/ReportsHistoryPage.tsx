@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
-import { api } from '../services/api';
+import { api, resolveBackendUrl } from '../services/api';
 import { ReportItem } from '../types';
 
 export const ReportsHistoryPage: React.FC = () => {
@@ -32,21 +32,23 @@ export const ReportsHistoryPage: React.FC = () => {
   }, []);
 
   const handlePrint = (url: string) => {
-    const win = window.open(url, '_blank');
+    const win = window.open(resolveBackendUrl(url), '_blank');
     if (win) {
       win.focus();
     }
   };
 
   const handleShare = (report: ReportItem) => {
+    const resolved = resolveBackendUrl(report.download_url);
+    const fullUrl = /^https?:\/\//i.test(resolved) ? resolved : window.location.origin + resolved;
     if (navigator.share) {
       navigator.share({
         title: report.title,
         text: `KisanSage AI Crop Health Report #${report.report_number}`,
-        url: window.location.origin + report.download_url
+        url: fullUrl
       }).catch(console.error);
     } else {
-      navigator.clipboard.writeText(window.location.origin + report.download_url);
+      navigator.clipboard.writeText(fullUrl);
       alert('Report download link copied to clipboard!');
     }
   };
@@ -110,7 +112,7 @@ export const ReportsHistoryPage: React.FC = () => {
 
                 <div className="flex items-center gap-2 self-start sm:self-auto">
                   <a
-                    href={rep.download_url}
+                    href={resolveBackendUrl(rep.download_url)}
                     download
                     className="inline-flex items-center gap-1.5 rounded-xl bg-forest-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-forest-900 transition shadow-sm"
                   >

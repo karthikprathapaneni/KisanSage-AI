@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kisansage-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PROJECT_NAME
+        value: KisanSage AI
+      - key: AI_MODEL_NAME
+        value: gemini-2.5-flash
+      - key: ALLOW_DEMO_FALLBACK
+        value: "true"
+      - key: OFFLINE_MODE
+        value: "false"
+      - key: GEMINI_API_KEY
+        sync: false
