@@ -251,5 +251,17 @@ export const api = {
     const res = await fetch(`${API_BASE}/evaluation/run-benchmark`, { method: 'POST' });
     if (!res.ok) throw new Error('Failed to run benchmark');
     return res.json();
+  },
+
+  // Demo Dataset Seeding
+  async getDemoStatus() {
+    const res = await fetch(`${API_BASE}/demo/status`);
+    if (!res.ok) throw new Error('Failed to fetch demo dataset status');
+    return res.json();
+  },
+  async seedDemoData(reset: boolean = false) {
+    const res = await fetch(`${API_BASE}/demo/seed?reset=${reset}`, { method: 'POST' });
+    if (!res.ok) throw new Error('Failed to load demo datasets');
+    return res.json();
   }
 };

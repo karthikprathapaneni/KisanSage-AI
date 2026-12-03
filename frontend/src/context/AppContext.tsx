@@ -100,8 +100,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [crops, setCrops] = useState<Crop[]>([]);
   const [activeCrop, setActiveCrop] = useState<Crop | null>(null);
   const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
+  const [isDemoMode, setIsDemoModeState] = useState<boolean>(() => {
+    const saved = localStorage.getItem('kisansage_demo_mode');
+    return saved !== null ? saved === 'true' : true;
+  });
   const [loading, setLoading] = useState<boolean>(true);
+
+  const setIsDemoMode = (val: boolean) => {
+    setIsDemoModeState(val);
+    localStorage.setItem('kisansage_demo_mode', val ? 'true' : 'false');
+  };
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -116,16 +124,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const farmsData = await api.getFarms();
       setFarms(farmsData);
-      if (farmsData.length > 0 && !activeFarm) {
-        setActiveFarm(farmsData[0]);
+      const validFarm = activeFarm && farmsData.some((f: Farm) => f.id === activeFarm.id) ? activeFarm : (farmsData[0] || null);
+      if (validFarm) {
+        setActiveFarm(validFarm);
       }
 
-      const farmId = activeFarm?.id || (farmsData[0]?.id);
-      if (farmId) {
-        const cropsData = await api.getCrops(farmId);
+      if (validFarm) {
+        const cropsData = await api.getCrops(validFarm.id);
         setCrops(cropsData);
-        if (cropsData.length > 0 && !activeCrop) {
-          setActiveCrop(cropsData[0]);
+        const validCrop = activeCrop && cropsData.some((c: Crop) => c.id === activeCrop.id) ? activeCrop : (cropsData[0] || null);
+        if (validCrop) {
+          setActiveCrop(validCrop);
         }
       }
     } catch (e) {

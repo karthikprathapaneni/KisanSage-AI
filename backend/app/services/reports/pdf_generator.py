@@ -1,4 +1,5 @@
 import os
+import uuid
 import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
@@ -21,7 +22,7 @@ class CropReportGenerator:
         """
         Builds a comprehensive, university-grade Crop Health Advisory Report in PDF format.
         """
-        report_id = f"KSR-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
+        report_id = f"KSR-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:4].upper()}"
         filename = f"{report_id}.pdf"
         output_path = settings.REPORTS_DIR / filename
         settings.REPORTS_DIR.mkdir(parents=True, exist_ok=True)

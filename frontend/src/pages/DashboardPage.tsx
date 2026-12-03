@@ -18,33 +18,58 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../services/api';
-import { TaskItem, Observation } from '../types';
+import { TaskItem, Observation, CropRiskData } from '../types';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const { t, activeFarm, activeCrop, weather, isDemoMode } = useApp();
+  const { t, activeFarm, activeCrop, weather, refreshFarmsAndCrops } = useApp();
   const [tasks, setTasks] = useState<TaskItem[]>([]);
   const [recentObservations, setRecentObservations] = useState<Observation[]>([]);
+  const [riskData, setRiskData] = useState<CropRiskData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [seedingDemo, setSeedingDemo] = useState<boolean>(false);
+
+  const loadDashboardData = async () => {
+    setLoading(true);
+    try {
+      const [taskList, obsList, risk] = await Promise.all([
+        api.getTasks(),
+        api.getObservations(),
+        api.assessRisk({
+          crop_name: activeCrop?.crop_name || 'Rice / Paddy',
+          growth_stage: activeCrop?.growth_stage || 'Vegetative',
+          latitude: activeFarm?.latitude,
+          longitude: activeFarm?.longitude,
+          soil_moisture: activeCrop?.soil_moisture_level || 'Optimal'
+        }).catch(() => null)
+      ]);
+      const sortedTasks = [...taskList].sort((a, b) => Number(a.is_completed) - Number(b.is_completed));
+      setTasks(sortedTasks.slice(0, 4));
+      setRecentObservations(obsList.slice(0, 4));
+      if (risk) setRiskData(risk);
+    } catch (err) {
+      console.error('Failed to load dashboard data:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const loadDashboardData = async () => {
-      setLoading(true);
-      try {
-        const [taskList, obsList] = await Promise.all([
-          api.getTasks(),
-          api.getObservations()
-        ]);
-        setTasks(taskList.slice(0, 4));
-        setRecentObservations(obsList.slice(0, 3));
-      } catch (err) {
-        console.error('Failed to load dashboard data:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
     loadDashboardData();
-  }, []);
+  }, [activeCrop?.id, activeFarm?.id]);
+
+  const handleLoadDemoDataset = async () => {
+    setSeedingDemo(true);
+    try {
+      await api.seedDemoData(true);
+      await refreshFarmsAndCrops();
+      await loadDashboardData();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setSeedingDemo(false);
+    }
+  };
 
   const handleToggleTask = async (taskId: number, currentStatus: boolean) => {
     try {
@@ -133,10 +158,16 @@ export const DashboardPage: React.FC = () => {
             <ShieldAlert className="h-4 w-4 text-amber-600" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <h3 className="text-2xl font-black text-amber-700">62/100</h3>
-            <span className="text-xs font-bold text-amber-600 uppercase">HIGH RISK</span>
+            <h3 className="text-2xl font-black text-amber-700">
+              {riskData ? `${riskData.overall_risk_score}/100` : '62/100'}
+            </h3>
+            <span className="text-xs font-bold text-amber-600 uppercase">
+              {riskData ? `${riskData.overall_risk_level} RISK` : 'HIGH RISK'}
+            </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">High humidity (72%) favors fungal germination.</p>
+          <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+            {riskData?.disease_risk?.observation || 'High humidity (72%) favors fungal germination.'}
+          </p>
         </div>
 
         {/* Live Weather */}
@@ -207,8 +238,20 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            {tasks.length === 0 ? (
-              <p className="text-xs text-slate-400 py-4 text-center">No pending agronomic tasks.</p>
+            {loading ? (
+              <p className="text-xs text-slate-400 py-4 text-center">Loading agronomic tasks...</p>
+            ) : tasks.length === 0 ? (
+              <div className="text-center py-6 space-y-3">
+                <p className="text-xs text-slate-400">No pending agronomic tasks.</p>
+                <button
+                  onClick={handleLoadDemoDataset}
+                  disabled={seedingDemo}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-forest-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-forest-900 disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{seedingDemo ? 'Loading Demo Dataset...' : 'Load Demo Dataset'}</span>
+                </button>
+              </div>
             ) : (
               tasks.map((task) => (
                 <div

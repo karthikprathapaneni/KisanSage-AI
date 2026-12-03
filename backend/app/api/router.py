@@ -10,7 +10,8 @@ from backend.app.api.endpoints import (
     expenses,
     reports,
     knowledge,
-    evaluation
+    evaluation,
+    demo
 )
 
 api_router = APIRouter()
@@ -26,3 +27,4 @@ api_router.include_router(expenses.router, prefix="/expenses", tags=["Resource &
 api_router.include_router(reports.router, prefix="/reports", tags=["Crop Health Reports"])
 api_router.include_router(knowledge.router, prefix="/knowledge", tags=["RAG Agricultural Knowledge"])
 api_router.include_router(evaluation.router, prefix="/evaluation", tags=["Examiner & Research Evaluation"])
+api_router.include_router(demo.router, prefix="/demo", tags=["Demo Dataset Seeding"])

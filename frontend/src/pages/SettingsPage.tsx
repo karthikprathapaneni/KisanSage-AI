@@ -11,12 +11,14 @@ import {
   Smartphone
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { getApiBase, setApiBase } from '../services/api';
+import { getApiBase, setApiBase, api } from '../services/api';
 
 export const SettingsPage: React.FC = () => {
-  const { language, setLanguage, isDemoMode, setIsDemoMode, activeFarm } = useApp();
+  const { language, setLanguage, isDemoMode, setIsDemoMode, refreshFarmsAndCrops } = useApp();
   const [saved, setSaved] = useState<boolean>(false);
   const [serverUrl, setServerUrl] = useState<string>('');
+  const [seeding, setSeeding] = useState<boolean>(false);
+  const [seedSummary, setSeedSummary] = useState<string | null>(null);
 
   useEffect(() => {
     setServerUrl(getApiBase());
@@ -28,6 +30,23 @@ export const SettingsPage: React.FC = () => {
     }
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
+  };
+
+  const handleSeedDemo = async (reset: boolean) => {
+    setSeeding(true);
+    setSeedSummary(null);
+    try {
+      const res = await api.seedDemoData(reset);
+      setIsDemoMode(true);
+      await refreshFarmsAndCrops();
+      setSeedSummary(
+        `Loaded demo evaluation dataset: ${res.farms} Farms, ${res.crops} Crops, ${res.observations} AI Diagnoses, ${res.tasks} Agronomic Tasks, ${res.expenses} Expense Entries, and ${res.reports} Official PDF Reports.`
+      );
+    } catch (e: any) {
+      setSeedSummary(e.message || 'Failed to populate demo dataset.');
+    } finally {
+      setSeeding(false);
+    }
   };
 
   return (
@@ -117,6 +136,32 @@ export const SettingsPage: React.FC = () => {
               <span>Demo / Academic Evaluation Mode</span>
             </label>
           </div>
+        </div>
+
+        {/* Demo Dataset Management for External Evaluation */}
+        <div className="space-y-3 border-b border-cream-200 pb-6">
+          <div className="flex items-center gap-2">
+            <Database className="h-4 w-4 text-forest-700" />
+            <h3 className="font-bold text-sm text-slate-900">Academic & External Evaluation Demo Datasets</h3>
+          </div>
+          <p className="text-xs text-slate-500">
+            Pre-populate realistic multi-farm datasets (Rice Blast progression, Tomato Early Blight, Chilli Anthracnose, Cotton Leaf Curl, tasks, input expenses, and downloadable PDF certificates) for instant live walkthroughs.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              disabled={seeding}
+              onClick={() => handleSeedDemo(true)}
+              className="rounded-xl bg-forest-800 px-4 py-2 text-xs font-bold text-white hover:bg-forest-900 disabled:opacity-50 transition shadow-sm"
+            >
+              {seeding ? 'Populating Demo Datasets...' : 'Load / Reset Full Demo Datasets'}
+            </button>
+          </div>
+          {seedSummary && (
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+              {seedSummary}
+            </div>
+          )}
         </div>
 
         {/* Mobile & Backend Connection */}

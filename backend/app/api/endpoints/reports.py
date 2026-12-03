@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import FileResponse
@@ -100,9 +101,35 @@ def download_report_file(report_id: int, db: Session = Depends(get_db)):
     rep = db.query(Report).filter(Report.id == report_id).first()
     if not rep:
         raise HTTPException(status_code=404, detail="Report not found")
-        
+
+    file_path = Path(rep.file_path)
+    if not file_path.exists() and rep.observation:
+        obs = rep.observation
+        obs_dict = {
+            "crop_identified": obs.crop_type,
+            "growth_stage": obs.growth_stage,
+            "affected_plant_part": obs.plant_part,
+            "disease_name": obs.disease_name,
+            "scientific_name": obs.scientific_name,
+            "confidence_score": obs.confidence_score,
+            "confidence_label": obs.confidence_label,
+            "severity_level": obs.severity_level,
+            "diagnosis_type": obs.diagnosis_type,
+            "symptoms_observed": obs.symptoms_observed or [],
+            "probable_cause": obs.probable_cause,
+            "immediate_actions": obs.immediate_actions or [],
+            "organic_methods": obs.organic_methods or [],
+            "scientific_treatment": obs.scientific_treatment or {},
+            "recovery_plan": obs.recovery_plan or {},
+            "citations": obs.citations or []
+        }
+        regenerated = CropReportGenerator.generate_crop_health_report(observation=obs_dict)
+        rep.file_path = str(regenerated)
+        db.commit()
+        file_path = regenerated
+
     return FileResponse(
-        path=rep.file_path,
+        path=str(file_path),
         filename=f"{rep.report_number}.pdf",
         media_type="application/pdf"
     )
