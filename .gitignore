@@ -36,3 +36,4 @@ frontend/android/.navigation/
 Thumbs.db
 .vscode/
 .idea/
+.firebase/

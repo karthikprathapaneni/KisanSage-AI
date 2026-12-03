@@ -1,4 +1,4 @@
-﻿# KisanSage AI — One-Command Google Cloud Run Public Deployment
+# KisanSage AI — One-Command Google Cloud Run Public Deployment
 param(
     [string]$ProjectId = "",
     [string]$Region = "asia-south1",
